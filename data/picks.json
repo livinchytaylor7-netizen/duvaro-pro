@@ -972,5 +972,13 @@
   "hedge_odds": 2,
   "hedge_book": "William Hill",
   "locked_at": "2026-11-28T11:02:17.814Z"
+ },
+ "69fc06d019491be2aa1bf69b8f8041e3": {
+  "h": 1,
+  "a": 3,
+  "hedge": "under",
+  "hedge_odds": 4.33,
+  "hedge_book": "William Hill",
+  "locked_at": "2026-11-29T13:45:51.957Z"
  }
 }
