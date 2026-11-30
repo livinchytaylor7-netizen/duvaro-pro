@@ -1,0 +1,63 @@
+{
+ "list": [
+  {
+   "id": "cbigfav",
+   "name": "大热门线",
+   "created_at": "2026-11-30T01:40:57.000Z",
+   "active": true,
+   "league": "all",
+   "conds": [
+    {
+     "k": "fav",
+     "op": ">=",
+     "v": 0.6
+    }
+   ],
+   "pick": "top"
+  },
+  {
+   "id": "cchamp",
+   "name": "英冠线",
+   "created_at": "2026-11-30T01:40:57.000Z",
+   "active": true,
+   "league": "champ",
+   "conds": [],
+   "pick": "top"
+  },
+  {
+   "id": "cdraw",
+   "name": "平局线",
+   "created_at": "2026-11-30T01:40:57.000Z",
+   "active": true,
+   "league": "all",
+   "conds": [
+    {
+     "k": "draw",
+     "op": ">=",
+     "v": 0.27
+    }
+   ],
+   "pick": "draw"
+  },
+  {
+   "id": "cawayfav",
+   "name": "客场大热门线",
+   "created_at": "2026-11-30T01:40:57.000Z",
+   "active": true,
+   "league": "all",
+   "conds": [
+    {
+     "k": "side",
+     "op": "=",
+     "v": "a"
+    },
+    {
+     "k": "fav",
+     "op": ">=",
+     "v": 0.55
+    }
+   ],
+   "pick": "top"
+  }
+ ]
+}
