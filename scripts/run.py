@@ -6,6 +6,7 @@
 import sys
 import traceback
 
+import lab
 import odds
 import scores
 from common import MATCHES, META, iso, load, log, now, save
@@ -23,6 +24,9 @@ def main(argv):
         plan.append(("赛果", lambda: scores.run(db, meta)))
     if step in ("all", "odds"):
         plan.append(("赔率", lambda: odds.run(db, meta, force=force)))
+
+    if step == "all":
+        plan.append(("日历", lambda: log(meta, f"日历：今日单 {lab.run(db, now())} 场写入 calendar.ics")))
 
     errors = []
     for name, fn in plan:

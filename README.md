@@ -1,4 +1,4 @@
-# Duvaro Pro
+# Duvaro Lab（原 Duvaro Pro）
 
 比分预测实验系统：同一批比赛上，比较**盘口线**（Pinnacle 推算的最热门比分）和**我的线**（Lee 自己的判断），并用 William Hill 大/小 2.5 球自动算出持平对冲金额。
 
@@ -12,8 +12,9 @@
 | 赔率 | `scripts/odds.py` | The Odds API：西甲、意甲、法甲、英冠；每月 500 次额度按天平均分配 |
 | 赛果 | `scripts/scores.py` | 赛后自动拉比分 |
 | 比分模型 | `scripts/model.py` | Dixon-Coles 修正泊松模型 |
+| 策略联赛 / 日历 | `scripts/lab.py` | 与 app.js 相同的策略、赛季、认证规则；生成开赛提醒 `calendar.ics` |
 | 手机 app | `index.html` `app.js` | GitHub Pages 托管 |
-| 数据 | `data/` | `matches.json` 比赛与预测，`picks.json` 我的线，`meta.json` 运行状态 |
+| 数据 | `data/` | `matches.json` 比赛与预测，`picks.json` 我的线，`strategies.json` 自建策略，`ledger.json` 真实账本，`meta.json` 运行状态 |
 
 ## 需要的加密设置（Settings → Secrets and variables → Actions）
 

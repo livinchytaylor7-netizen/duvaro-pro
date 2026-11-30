@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-import common, odds, run, scores  # noqa: E402
+import common, lab, odds, run, scores  # noqa: E402
 
 SAMPLE = json.loads((ROOT / "tests/sample_odds_seriea.json").read_text())
 T0 = datetime(2026, 10, 18, 12, 0, tzinfo=timezone.utc)
@@ -47,6 +47,8 @@ def main():
     for mod in (common, run):
         mod.MATCHES = tmp / "matches.json"
         mod.META = tmp / "meta.json"
+    lab.CAL = tmp / "calendar.ics"
+    lab.DATA = tmp
 
     # 1) 首次运行：四个联赛都要探查
     run.main(["run.py", "all"])
@@ -69,6 +71,13 @@ def main():
     assert all(1 < m["market"]["wh25"]["over"] < 10 for m in with_wh)
     assert "ai" not in juve
     assert juve["open"]["lam_h"] == mk["lam_h"] and juve["open"]["top"] == mk["top"]  # 开盘记录
+
+    # 日历：样本里 36 小时内的比赛被三条测试中的规则选中，写成 iCalendar
+    cal = open(tmp / "calendar.ics", encoding="utf-8", newline="").read()
+    assert cal.startswith("BEGIN:VCALENDAR") and cal.rstrip().endswith("END:VCALENDAR"), cal[:200]
+    assert cal.count("BEGIN:VEVENT") >= 1 and "TRIGGER:-PT2H" in cal
+    assert all(len(line.encode()) <= 75 for line in cal.split("\r\n")), [l for l in cal.split("\r\n") if len(l.encode()) > 75]
+    print("日历事件：", cal.count("BEGIN:VEVENT"))
 
     # 2) 一小时后再跑：不应再拉赔率或赛果
     n = len(calls)
