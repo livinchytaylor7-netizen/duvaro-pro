@@ -150,6 +150,9 @@ def run(db, meta, force=False):
             m.update({"home": ev["home_team"], "away": ev["away_team"], "kickoff": kickoff})
             market, compare = build_market(ev)
             if market:
+                if "open" not in m:  # 第一次拿到的盘口 = 开盘，之后不再覆盖，用来看赔率变动
+                    m["open"] = {k: market[k] for k in ("lam_h", "lam_a", "probs", "top", "top_p") if k in market}
+                    m["open"]["at"] = iso(t)
                 m["market"] = market
                 m["books"] = compare
                 m["odds_at"] = iso(t)

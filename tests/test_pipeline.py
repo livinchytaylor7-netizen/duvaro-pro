@@ -68,6 +68,7 @@ def main():
     assert len(with_wh) == len(ms), (len(with_wh), len(ms))
     assert all(1 < m["market"]["wh25"]["over"] < 10 for m in with_wh)
     assert "ai" not in juve
+    assert juve["open"]["lam_h"] == mk["lam_h"] and juve["open"]["top"] == mk["top"]  # 开盘记录
 
     # 2) 一小时后再跑：不应再拉赔率或赛果
     n = len(calls)
@@ -86,7 +87,10 @@ def main():
     meta = json.loads((tmp / "meta.json").read_text())
     meta["leagues"].pop("champ", None)
     (tmp / "meta.json").write_text(json.dumps(meta))
+    open_before = {k: v.get("open") for k, v in json.loads((tmp / "matches.json").read_text())["matches"].items()}
     run.main(["run.py", "odds", "--force-odds"])
+    after = json.loads((tmp / "matches.json").read_text())["matches"]
+    assert all(after[k].get("open") == v for k, v in open_before.items() if v), "开盘记录被覆盖"
     assert not json.loads((tmp / "meta.json").read_text()).get("errors"), "强制模式出错"
     print("ALL TESTS PASSED")
 

@@ -295,6 +295,26 @@ function topScoreExcept(mk, skip) {
 }
 // 规则线：盘口线，但遇到 1-1 改选第二热门比分
 function no11(m) { const t = m.market && m.market.top; return t && same(t, [1, 1]) ? topScoreExcept(m.market, [1, 1]) : t; }
+const TEST_FROM = Date.parse("2026-11-30T00:00:00Z"); // 新规则正式测试起点
+const favP = m => Math.max(m.market.probs.h, m.market.probs.a);
+const isClose = m => favP(m) < 0.45;
+const isConc = m => m.market.top_p >= 0.13 || (m.market.total && m.market.total.line <= 2.5);
+// 集中盘线：只在比分集中的比赛买盘口第一名
+function concLine(m) { return isConc(m) ? m.market.top : null; }
+// 分工线：接近的比赛用我的比分，强弱分明的用盘口第一名
+function splitLine(m) { return isClose(m) ? pickOf(m) : m.market.top; }
+// 变动线：临场前 3 名比分里，比开盘涨得最多的那个；没有开盘记录或几乎没动的不买
+function moveLine(m) {
+  const o = m.open; if (!o || o.lam_h == null) return null;
+  const mk = m.market;
+  if (Math.abs(mk.lam_h - o.lam_h) + Math.abs(mk.lam_a - o.lam_a) < 0.05) return null;
+  const g = matrix(mk.lam_h, mk.lam_a), g0 = matrix(o.lam_h, o.lam_a), cells = [];
+  for (let i = 0; i <= 6; i++) for (let j = 0; j <= 6; j++) cells.push([g[i][j], i, j]);
+  cells.sort((a, b) => b[0] - a[0]);
+  let best = null, bd = -1;
+  for (const [p, i, j] of cells.slice(0, 3)) { const d = p - g0[i][j]; if (d > bd) { bd = d; best = [i, j]; } }
+  return best;
+}
 function itemsOf(list, pick) {
   const out = [];
   for (const m of list) { const t = pick(m); if (t) out.push({ m, t, p: pScore(m.market, t), hit: same(t, result(m)) }); }
@@ -361,19 +381,34 @@ function viewStats() {
   out += `<div class="sec"><h3>按比分类型</h3><p>某个比分长期命中少于预期，说明市场高估了它（例如检验 2-1 是否被压价）。</p>
     ${sr ? `<table><tr><th>比分</th><th>命中 / 次数</th></tr>${sr}</table>` : `<p>还没有数据。</p>`}</div>`;
 
+  // 新规则测试
+  {
+    const fwd = all.filter(m => kt(m) >= TEST_FROM);
+    const L = [["盘口线", m => m.market.top], ["我的线", m => pickOf(m)], ["集中盘线", concLine], ["分工线", splitLine], ["变动线", moveLine]];
+    const tbl = list => `<table><tr><th></th><th>命中 / 场数（预期）</th><th>命中率</th><th>ROI</th></tr>${L.map(([n, f]) => {
+      const a = agg(itemsOf(list, f));
+      return `<tr><td>${n}</td><td>${a.n ? `<b>${a.hits}</b>/${a.n}（${a.exp.toFixed(1)}）` : "—"}</td><td>${a.n ? pct(a.hits / a.n, 1) : "—"}</td><td>${a.n ? signed(a.roiB) : "—"}</td></tr>`;
+    }).join("")}</table>`;
+    out += `<div class="sec"><h3>新规则测试</h3>
+      <p>每场只买一个比分。集中盘线：只买最热门比分 ≥13% 或大小球主盘 ≤2.5 的比赛，选盘口第一名。分工线：接近的比赛（热门胜率 &lt;45%）用你的比分，其余用盘口第一名。变动线：临场前 3 名比分里，比开盘涨得最多的那个。ROI 为扣水后。</p>
+      <h4>正式测试（11 月 30 日起开赛的比赛）</h4>${tbl(fwd)}
+      <h4>历史回看（全部已结算比赛）</h4>${tbl(all)}
+      <p>规律是从历史数据里找出来的，历史回看自然好看；只有正式测试的成绩才算数。变动线只能从 11 月 30 日起有数据。</p></div>`;
+  }
+
   // 规则对比
   {
     const top11 = all.filter(m => same(m.market.top, [1, 1]));
     const conc = all.filter(m => m.market.top_p >= 0.12);
     const r = (label, a) => `<tr><td>${label}</td><td>${a.n ? `<b>${a.hits}</b>/${a.n}（预期 ${a.exp.toFixed(1)}）` : "—"}</td><td>${a.n ? signed(a.roiB) : "—"}</td></tr>`;
     out += `<div class="sec"><h3>规则对比</h3><p>只统计“如果当时按这条规则选”会怎样，不改变你的选法。ROI 为扣水后。</p>
-      <h3 style="margin-top:10px">规则 1：实力接近时不选 1-1</h3><p>盘口线选到 1-1 的比赛，改选第二热门的比分。</p>
+      <h4>规则 1：实力接近时不选 1-1</h4><p>盘口线选到 1-1 的比赛，改选第二热门的比分。</p>
       <table><tr><th></th><th>命中 / 场数</th><th>ROI</th></tr>
       ${r("盘口线选 1-1 的场次：照选 1-1", agg(itemsOf(top11, m => m.market.top)))}
       ${r("同样场次：改选第二热门", agg(itemsOf(top11, m => topScoreExcept(m.market, [1, 1]))))}
       ${r("全部场次：盘口线", agg(itemsOf(all, m => m.market.top)))}
       ${r("全部场次：按规则 1", agg(itemsOf(all, no11)))}</table>
-      <h3 style="margin-top:10px">规则 2：只买比分集中的比赛</h3><p>只算最热门比分概率 ≥12% 的场次（共 ${conc.length} 场），和全部场次对比。</p>
+      <h4>规则 2：只买比分集中的比赛</h4><p>只算最热门比分概率 ≥12% 的场次（共 ${conc.length} 场），和全部场次对比。</p>
       <table><tr><th></th><th>命中 / 场数</th><th>ROI</th></tr>
       ${r("盘口线 · 集中场次", agg(itemsFor(conc, "market")))}
       ${r("盘口线 · 全部场次", agg(itemsFor(all, "market")))}
@@ -400,7 +435,7 @@ function viewStats() {
     <table><tr><td>最近运行</td><td>${meta.last_run ? fFull.format(Date.parse(meta.last_run.at)) : "—"}</td></tr>
     <tr><td>赔率接口剩余额度（本月）</td><td>${meta.credits_remaining ?? "—"} / 500</td></tr>
     <tr><td>比赛记录</td><td>${Object.keys(S.matches).length} 场</td></tr></table>
-    <h3 style="margin-top:12px">运行日志</h3><div class="log">${esc(logs) || "—"}</div></div>`;
+    <h4>运行日志</h4><div class="log">${esc(logs) || "—"}</div></div>`;
   return out;
 }
 
@@ -418,8 +453,11 @@ function detail(id) {
     h += chipsHtml(m);
     h += L.mine ? hedgeHtml(m, "mine", "我的线") : hedgeHtml(m, "market", "盘口线");
     h += `<h3>预期进球</h3><table><tr><th></th><th>${esc(teamZh(m.home))}</th><th>${esc(teamZh(m.away))}</th></tr>
-      <tr><td>盘口（${esc(mk.source)}）</td><td>${mk.lam_h.toFixed(2)}</td><td>${mk.lam_a.toFixed(2)}</td></tr></table>`;
+      ${m.open && m.open.lam_h != null ? `<tr><td>开盘</td><td>${m.open.lam_h.toFixed(2)}</td><td>${m.open.lam_a.toFixed(2)}</td></tr>` : ""}
+      <tr><td>现在（${esc(mk.source)}）</td><td>${mk.lam_h.toFixed(2)}</td><td>${mk.lam_a.toFixed(2)}</td></tr></table>`;
     if (mk.total) h += `<p class="hint">大小球 ${mk.total.line}：大 ${mk.total.over} / 小 ${mk.total.under}</p>`;
+    const nl = [["集中盘线", concLine(m)], ["分工线", splitLine(m)], ["变动线", moveLine(m)]];
+    h += `<h3>新规则在这场选的比分</h3><table>${nl.map(([n, t]) => `<tr><td>${n}</td><td>${t ? `<b>${sc(t)}</b>${res ? (same(t, res) ? ' <span class="pos">✓</span>' : "") : ""}` : '<span class="tag">本场不买</span>'}</td></tr>`).join("")}</table>`;
 
     const g = matrix(mk.lam_h, mk.lam_a), mx = Math.max(...g.slice(0, 6).flatMap(r => r.slice(0, 6)));
     h += `<h3>比分概率（盘口）</h3><div class="grid"><div class="ax">主\\客</div>${[0,1,2,3,4,5].map(j => `<div class="ax">${j}</div>`).join("")}`;
@@ -430,7 +468,7 @@ function detail(id) {
         h += `<div class="${cls}" style="--a:${(0.08 + 0.6 * g[i][j] / mx).toFixed(2)}">${(g[i][j] * 100).toFixed(1)}</div>`;
       }
     }
-    h += `</div><div class="legend">单位 %。金框 = 盘口线，下划线 = 我的线。${L.mine ? `我的比分市场概率 ${pct(pScore(mk, L.mine), 1)}，公平赔率 ${(1 / pScore(mk, L.mine)).toFixed(1)}。` : ""}</div>`;
+    h += `</div><div class="legend">单位 %。白框 = 盘口线，金框 = 我的线。${L.mine ? `我的比分市场概率 ${pct(pScore(mk, L.mine), 1)}，公平赔率 ${(1 / pScore(mk, L.mine)).toFixed(1)}。` : ""}</div>`;
   }
   const books = Object.entries(m.books || {});
   if (books.length) {
