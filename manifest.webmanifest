@@ -1,11 +1,11 @@
 {
-  "name": "Duvaro Pro",
-  "short_name": "Duvaro Pro",
+  "name": "Duvaro Lab",
+  "short_name": "Duvaro Lab",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0c1210",
-  "theme_color": "#0c1210",
+  "background_color": "#0e1115",
+  "theme_color": "#0e1115",
   "icons": [
     {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"},
     {"src": "icon-180.png", "sizes": "180x180", "type": "image/png"},

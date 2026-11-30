@@ -12,7 +12,7 @@ const BOOK = { pinnacle: "Pinnacle", paddypower: "Paddy Power", boylesports: "Bo
   betfair_ex_uk: "Betfair 交易所", williamhill: "William Hill", skybet: "Sky Bet",
   ladbrokes_uk: "Ladbrokes", betvictor: "BetVictor", unibet_uk: "Unibet", smarkets: "Smarkets" };
 
-const S = { matches: {}, picks: {}, meta: {}, updated: null, tab: "today", draft: {}, hedgeDraft: {}, league: lsGet("duvaro_league") || "all",
+const S = { matches: {}, picks: {}, meta: {}, updated: null, tab: "pick", draft: {}, hedgeDraft: {}, league: lsGet("duvaro_league") || "all",
   token: lsGet("duvaro_token"), repo: lsGet("duvaro_repo") || detectRepo() };
 
 // ---------- 工具 ----------
@@ -170,15 +170,27 @@ async function savePick(id, value) {
 }
 
 // ---------- 渲染 ----------
+const TITLES = {
+  pick: ["今日单", () => `${fDay.format(Date.now())} · 认证策略选中的比赛`],
+  today: ["比赛", () => "全部即将开赛的比赛"],
+  records: ["记录", () => "已结束的比赛和两条线的结果"],
+  league: ["策略联赛", () => "每月一个赛季，按正式测试成绩排名"],
+  stats: ["统计", () => "命中、预期和回报"],
+};
 function render() {
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === S.tab));
   const acc = $("#account"); acc.textContent = S.token ? "已登录" : "登录"; acc.classList.toggle("ok", !!S.token);
+  const [t, sub] = TITLES[S.tab];
+  $("#ptitle").innerHTML = `<h1>${t}</h1><p>${sub()}</p>`;
+  const showLeagues = S.tab === "today" || S.tab === "records" || S.tab === "stats";
+  $("#barwrap").hidden = !showLeagues;
   const now = Date.now(), open = m => !result(m) && !(m.result && m.result.void) && kt(m) > now - 3 * 3600e3;
   const cnt = k => S.tab === "today" ? Object.values(S.matches).filter(m => open(m) && (k === "all" || m.league === k)).length : null;
-  $("#leagues").innerHTML = [["all", "全部"], ...Object.entries(LEAGUE)].map(([k, n]) => {
-    const c = cnt(k); return `<button data-league="${k}" class="${S.league === k ? "on" : ""}">${n}${c != null ? `<small>${c}</small>` : ""}</button>`; }).join("");
+  $("#leagues").innerHTML = showLeagues ? [["all", "全部"], ...Object.entries(LEAGUE)].map(([k, n]) => {
+    const c = cnt(k); return `<button data-league="${k}" class="${S.league === k ? "on" : ""}">${n}${c != null ? `<small>${c}</small>` : ""}</button>`; }).join("") : "";
   const v = $("#view");
-  v.innerHTML = S.tab === "today" ? viewToday() : S.tab === "records" ? viewRecords() : viewStats();
+  v.innerHTML = S.tab === "pick" ? viewPick() : S.tab === "today" ? viewToday() : S.tab === "records" ? viewRecords()
+    : S.tab === "league" ? viewLeague() : viewStats();
 }
 
 function boardHtml(m, scoreSide) {
@@ -215,7 +227,7 @@ function hedgePickerHtml(m, d) {
     return `<button class="hbtn ${chosen === side ? "on" : ""}" data-act="hedge" data-side="${side}" ${o ? "" : "disabled"}>${SIDE[side]}<small>${o ? `€${(STAKE / (o - 1)).toFixed(2)} · ${o.toFixed(2)}` : "未开盘"}</small></button>`; };
   return `<div class="hedge-pick"><span class="tag">对冲 · ${HEDGE_BOOK}</span>${btn("over")}${btn("under")}</div>`;
 }
-function card(m) {
+function card(m, extra = "", cls = "") {
   const res = result(m), started = Date.now() >= kt(m);
   let bottom = "";
   if (revealed(m)) bottom = chipsHtml(m);
@@ -233,7 +245,7 @@ function card(m) {
   }
   if (m.result && m.result.void) bottom += `<div class="hint">${esc(m.result.note || "无法结算")}</div>`;
   const state = res ? "完场" : started ? `<span class="state">进行中</span>` : "详情 ›";
-  return `<div class="card" data-id="${esc(m.id)}">${metaHtml(m, state)}${boardHtml(m)}${bottom}</div>`;
+  return `<div class="card ${cls}" data-id="${esc(m.id)}">${extra}${metaHtml(m, state)}${boardHtml(m)}${bottom}</div>`;
 }
 function grouped(list) {
   let out = "", last = "";
@@ -315,6 +327,111 @@ function moveLine(m) {
   for (const [p, i, j] of cells.slice(0, 3)) { const d = p - g0[i][j]; if (d > bd) { bd = d; best = [i, j]; } }
   return best;
 }
+// ---------- 策略联赛 ----------
+const STRATS = [
+  { id: "split", name: "分工线", pick: splitLine },
+  { id: "move", name: "变动线", pick: moveLine },
+  { id: "conc", name: "集中盘线", pick: concLine },
+  { id: "mine", name: "我的线", pick: m => pickOf(m) },
+  { id: "market", name: "盘口线", pick: m => m.market.top },
+];
+const CERT_N = 40, PROV_N = 15;
+const fYM = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit" });
+// 赛季 = 自然月；11 月 30 日（正式测试第一天）并入 12 月赛季
+function seasonOf(t) { if (t < TEST_FROM) return null; return t < Date.parse("2026-12-01T00:00:00Z") ? "2026-12" : fYM.format(t).slice(0, 7); }
+function seasonName(k) { const [y, mo] = k.split("-"); return `${y} 年 ${+mo} 月赛季`; }
+function prevSeason(k) { let [y, mo] = k.split("-").map(Number); mo--; if (!mo) { mo = 12; y--; } return `${y}-${String(mo).padStart(2, "0")}`; }
+function standings(season) {
+  const list = Object.values(S.matches).filter(m => result(m) && m.market && seasonOf(kt(m)) === season).sort((a, b) => kt(a) - kt(b));
+  const rows = STRATS.map(st => {
+    const it = itemsOf(list, st.pick), a = agg(it);
+    let c = 0; const series = [0];
+    for (const x of it) { c += (x.hit ? 1 : 0) - x.p; series.push(c); }
+    return { ...st, ...a, pts: a.hits - a.exp, series };
+  });
+  return rows.sort((a, b) => b.pts - a.pts || b.n - a.n);
+}
+// 每条策略本赛季的身份：上赛季前 2 名且满 40 场 = 认证；还没有完整赛季时，本赛季前 2 名且满 15 场 = 暂定认证
+function statusMap(season) {
+  const out = {}; STRATS.forEach(st => (out[st.id] = "obs"));
+  const prev = prevSeason(season), havePrev = seasonOf(Date.parse(prev + "-15T12:00:00Z"));
+  if (havePrev) {
+    const P = standings(prev);
+    P.forEach((r, i) => { if (i < 2 && r.n >= CERT_N) out[r.id] = "cert"; });
+    const P2 = seasonOf(Date.parse(prevSeason(prev) + "-15T12:00:00Z")) ? standings(prevSeason(prev)) : null;
+    const last = P[P.length - 1];
+    if (P2 && last && P2[P2.length - 1].id === last.id) out[last.id] = "out";
+  } else {
+    standings(season).forEach((r, i) => { if (i < 2 && r.n >= PROV_N) out[r.id] = "prov"; });
+  }
+  return out;
+}
+const STATUS_TXT = { cert: "认证", prov: "暂定认证", obs: "观察", out: "淘汰" };
+function sparkSvg(series, color) {
+  if (series.length < 2) return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="15" x2="100" y2="15" stroke="${color}" stroke-width="1.5" stroke-dasharray="3 4"/></svg>`;
+  if (series.length > 40) { const k = Math.ceil(series.length / 40); series = series.filter((_, i) => i % k === 0 || i === series.length - 1); }
+  const lo = Math.min(...series, 0), hi = Math.max(...series, 0), span = hi - lo || 1;
+  const pts = series.map((v, i) => `${(i / (series.length - 1) * 100).toFixed(1)},${(27 - (v - lo) / span * 24).toFixed(1)}`).join(" ");
+  const zero = (27 - (0 - lo) / span * 24).toFixed(1);
+  return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="${zero}" x2="100" y2="${zero}" stroke="#2a313b" stroke-dasharray="2 3"/><polyline fill="none" stroke="${color}" stroke-width="1.8" vector-effect="non-scaling-stroke" points="${pts}"/></svg>`;
+}
+const ptsTxt = x => `${x >= 0 ? "+" : "−"}${Math.abs(x).toFixed(1)}`;
+function viewLeague() {
+  const season = seasonOf(Date.now()) || "2026-12";
+  const rows = standings(season), stat = statusMap(season);
+  const [y, mo] = season.split("-").map(Number);
+  const start = season === "2026-12" ? TEST_FROM : Date.UTC(y, mo - 1, 1), end = Date.UTC(y, mo, 1);
+  const prog = Math.max(0, Math.min(1, (Date.now() - start) / (end - start)));
+  const daysLeft = Math.max(0, Math.ceil((end - Date.now()) / 864e5));
+  let out = `<div class="season"><div class="row"><span>${seasonName(season)}</span><span>还剩 ${daysLeft} 天</span></div><div class="bar"><i style="width:${(prog * 100).toFixed(0)}%"></i></div></div>`;
+  const pod = (r, i) => `<div class="pod ${stat[r.id] === "cert" || stat[r.id] === "prov" ? "cert" : ""}">
+    <div class="top-row"><span>No.${i + 1}</span><span class="badge ${stat[r.id]}">${STATUS_TXT[stat[r.id]]}</span></div>
+    <div class="nm">${r.name}</div><div class="pts">${ptsTxt(r.pts)}</div>${sparkSvg(r.series, "#d4b97f")}
+    <small>${r.n ? `${r.hits} 中 / 预期 ${r.exp.toFixed(1)} · ${r.n} 场` : "还没有结算的比赛"}</small></div>`;
+  out += `<div class="podium">${rows.slice(0, 2).map(pod).join("")}</div>`;
+  out += `<div class="sec">${rows.slice(2).map((r, j) => {
+    const i = j + 2, low = i === rows.length - 1 && r.n > 0;
+    return `<div class="lrow ${low ? "low" : ""}"><span class="rk">${i + 1}</span>
+      <span class="nm">${r.name}<small>${low ? "降级区" : STATUS_TXT[stat[r.id]]} · ${r.n ? `${r.hits} 中 / 预期 ${r.exp.toFixed(1)} · ${r.n} 场` : "暂无"}</small></span>
+      ${sparkSvg(r.series, low ? "#d8796d" : "#8a93a0")}<span class="pts">${ptsTxt(r.pts)}</span></div>`; }).join("")}</div>`;
+  out += `<p class="hint" style="padding:0 4px">积分 = 命中比市场预期多出的场数（运气好的单场不会让积分暴涨）。每个赛季末，前 2 名且满 ${CERT_N} 场的策略获得下赛季的认证资格；连续两个赛季垫底的被淘汰。第一个赛季还没有上赛季成绩，所以本赛季前 2 名且满 ${PROV_N} 场的先给"暂定认证"。只算 11 月 30 日起开赛的比赛。</p>`;
+  return out;
+}
+// 今日单：未来 36 小时内、被认证策略选中的比赛
+function certStrats() {
+  const season = seasonOf(Date.now()) || "2026-12", stat = statusMap(season);
+  const c = STRATS.filter(st => stat[st.id] === "cert" || stat[st.id] === "prov");
+  return c.length ? { list: c, testing: false } : { list: STRATS.filter(st => ["split", "move", "conc"].includes(st.id)), testing: true };
+}
+function viewPick() {
+  const now = Date.now(), C = certStrats();
+  const up = Object.values(S.matches).filter(m => m.market && !result(m) && kt(m) > now && kt(m) < now + 36 * 3600e3).sort((a, b) => kt(a) - kt(b));
+  const rows = [];
+  for (const m of up) {
+    const locked = !!S.picks[m.id];
+    const sel = [];
+    for (const st of C.list) {
+      if (st.id === "split" && isClose(m) && !pickOf(m)) { if (!locked) sel.push({ st, t: null, you: true }); continue; }
+      const t = st.pick(m); if (t) sel.push({ st, t });
+    }
+    if (sel.length) rows.push({ m, sel, locked });
+  }
+  let out = `<div class="today-sum"><div><small>未来 36 小时 ${up.length} 场比赛，选中</small><br><b>${rows.length}</b> <small>场</small></div>
+    <div style="text-align:right"><small>${C.testing ? "认证策略还没产生<br>先用三条新规则测试中" : `认证策略：${C.list.map(x => x.name).join("、")}`}</small></div></div>`;
+  if (!rows.length) return out + `<p class="empty">这段时间没有被选中的比赛。</p>`;
+  // 首选：选中它的策略最多，其次开赛最早
+  const hero = rows.slice().sort((a, b) => b.sel.length - a.sel.length || kt(a.m) - kt(b.m))[0];
+  const ordered = [hero, ...rows.filter(r => r !== hero)];
+  for (const r of ordered) {
+    const pills = r.sel.map(({ st, t, you }) => you ? `<span class="sp cert">${st.name} · 接近比赛，由你选</span>`
+      : `<span class="sp ${C.testing ? "" : "cert"}">${st.name}${r.locked ? `<b>${sc(t)}</b>` : ""}</span>`).join("");
+    const note = r.locked ? "" : `<div class="hint">先锁定或跳过你的比分，再显示策略选的比分，避免影响你的判断。</div>`;
+    out += card(r.m, `${r === hero ? `<div class="hero-tag">今日首选 · ${r.sel.length} 条策略选中</div>` : ""}`, r === hero ? "hero" : "")
+      .replace(/<\/div>$/, `<div class="strats">${pills}</div>${note}</div>`);
+  }
+  return out;
+}
+
 function itemsOf(list, pick) {
   const out = [];
   for (const m of list) { const t = pick(m); if (t) out.push({ m, t, p: pScore(m.market, t), hit: same(t, result(m)) }); }
