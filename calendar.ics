@@ -9,13 +9,12 @@ REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
 UID:dc10f5ff4125d724e0fbfe7efe6d86aa@duvaro-lab
-DTSTAMP:20261202T135326Z
+DTSTAMP:20261202T175131Z
 DTSTART:20261202T180000Z
 DTEND:20261202T200000Z
 SUMMARY:Real Sociedad v Real Madrid · 分工线、变动线
-DESCRIPTION:分工线：已选中\n变动线：已选中\n先在 app 里
- 锁定或跳过你的比分，再看策略比分\nhttps://livinchytaylor7
- -netizen.github.io/duvaro-pro/
+DESCRIPTION:分工线：1-2\n变动线：1-3\nhttps://livinchytaylor7-net
+ izen.github.io/duvaro-pro/
 URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -25,13 +24,12 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:b8a455b28ca30fd95640228161c7c5c5@duvaro-lab
-DTSTAMP:20261202T135326Z
+DTSTAMP:20261202T175131Z
 DTSTART:20261202T203000Z
 DTEND:20261202T223000Z
 SUMMARY:Barcelona v Atlético Madrid · 分工线、变动线
-DESCRIPTION:分工线：已选中\n变动线：已选中\n先在 app 里
- 锁定或跳过你的比分，再看策略比分\nhttps://livinchytaylor7
- -netizen.github.io/duvaro-pro/
+DESCRIPTION:分工线：2-1\n变动线：3-1\nhttps://livinchytaylor7-net
+ izen.github.io/duvaro-pro/
 URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
 BEGIN:VALARM
 ACTION:DISPLAY
