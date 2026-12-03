@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
 UID:2d7a5b011f0c4376e6b5ecf66eb23c38@duvaro-lab
-DTSTAMP:20261203T071205Z
+DTSTAMP:20261203T132222Z
 DTSTART:20261204T194500Z
 DTEND:20261204T214500Z
 SUMMARY:Toulouse v Paris Saint Germain · 分工线
@@ -25,13 +25,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:7a3763ed676aa657abff78f841bb851c@duvaro-lab
-DTSTAMP:20261203T071205Z
+DTSTAMP:20261203T132222Z
 DTSTART:20261204T194500Z
 DTEND:20261204T214500Z
-SUMMARY:Bologna v AS Roma · 分工线
-DESCRIPTION:分工线：已选中\n先在 app 里锁定或跳过你的比
- 分，再看策略比分\nhttps://livinchytaylor7-netizen.github.io/duvar
- o-pro/
+SUMMARY:Bologna v AS Roma · 分工线、变动线
+DESCRIPTION:分工线：已选中\n变动线：已选中\n先在 app 里
+ 锁定或跳过你的比分，再看策略比分\nhttps://livinchytaylor7
+ -netizen.github.io/duvaro-pro/
 URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -41,13 +41,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ae879dadcd548f1a496b6751b4d85bff@duvaro-lab
-DTSTAMP:20261203T071205Z
+DTSTAMP:20261203T132222Z
 DTSTART:20261204T200000Z
 DTEND:20261204T220000Z
-SUMMARY:Alavés v Espanyol · 分工线、变动线、集中盘线
-DESCRIPTION:分工线：已选中\n变动线：已选中\n集中盘线：
- 已选中\n先在 app 里锁定或跳过你的比分，再看策略比分
- \nhttps://livinchytaylor7-netizen.github.io/duvaro-pro/
+SUMMARY:Alavés v Espanyol · 分工线、集中盘线
+DESCRIPTION:分工线：已选中\n集中盘线：已选中\n先在 app 
+ 里锁定或跳过你的比分，再看策略比分\nhttps://livinchytayl
+ or7-netizen.github.io/duvaro-pro/
 URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -57,17 +57,99 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:bb7e0cbeb7030e0c954aa0aeb5d1e8ee@duvaro-lab
-DTSTAMP:20261203T071205Z
+DTSTAMP:20261203T132222Z
 DTSTART:20261204T200000Z
 DTEND:20261204T220000Z
-SUMMARY:Sheffield United v West Ham United · 分工线
+SUMMARY:Sheffield United v West Ham United · 分工线、集中盘线
+DESCRIPTION:分工线：接近比赛，由你选比分\n集中盘线：
+ 已选中\n先在 app 里锁定或跳过你的比分，再看策略比分
+ \nhttps://livinchytaylor7-netizen.github.io/duvaro-pro/
+URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2 小时后开赛：Sheffield United v West Ham United
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1cebdfac10276220d4f277893d8399dd@duvaro-lab
+DTSTAMP:20261203T132222Z
+DTSTART:20261205T123000Z
+DTEND:20261205T143000Z
+SUMMARY:Middlesbrough v Derby County · 分工线
+DESCRIPTION:分工线：已选中\n先在 app 里锁定或跳过你的比
+ 分，再看策略比分\nhttps://livinchytaylor7-netizen.github.io/duvar
+ o-pro/
+URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2 小时后开赛：Middlesbrough v Derby County
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:9473461a334be2eeb784cd2bf45636ca@duvaro-lab
+DTSTAMP:20261203T132222Z
+DTSTART:20261205T123000Z
+DTEND:20261205T143000Z
+SUMMARY:Bolton Wanderers v Blackburn Rovers · 分工线
 DESCRIPTION:分工线：接近比赛，由你选比分\n先在 app 里锁
  定或跳过你的比分，再看策略比分\nhttps://livinchytaylor7-ne
  tizen.github.io/duvaro-pro/
 URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:2 小时后开赛：Sheffield United v West Ham United
+DESCRIPTION:2 小时后开赛：Bolton Wanderers v Blackburn Rovers
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d3a7232e9d207b1417c35aa3c1b8cfcd@duvaro-lab
+DTSTAMP:20261203T132222Z
+DTSTART:20261205T123000Z
+DTEND:20261205T143000Z
+SUMMARY:Bristol City v Swansea City · 分工线、集中盘线
+DESCRIPTION:分工线：接近比赛，由你选比分\n集中盘线：
+ 已选中\n先在 app 里锁定或跳过你的比分，再看策略比分
+ \nhttps://livinchytaylor7-netizen.github.io/duvaro-pro/
+URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2 小时后开赛：Bristol City v Swansea City
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e49121e6a96f140ee8b4381766962f61@duvaro-lab
+DTSTAMP:20261203T132222Z
+DTSTART:20261205T123000Z
+DTEND:20261205T143000Z
+SUMMARY:Watford v Millwall · 分工线、集中盘线
+DESCRIPTION:分工线：接近比赛，由你选比分\n集中盘线：
+ 已选中\n先在 app 里锁定或跳过你的比分，再看策略比分
+ \nhttps://livinchytaylor7-netizen.github.io/duvaro-pro/
+URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2 小时后开赛：Watford v Millwall
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:48c892928774ec33befa04f76c52cb4a@duvaro-lab
+DTSTAMP:20261203T132222Z
+DTSTART:20261205T130000Z
+DTEND:20261205T150000Z
+SUMMARY:Real Racing Club de Santander v Deportivo La Coruña · 分工线
+ 、变动线
+DESCRIPTION:分工线：接近比赛，由你选比分\n变动线：已
+ 选中\n先在 app 里锁定或跳过你的比分，再看策略比分\nh
+ ttps://livinchytaylor7-netizen.github.io/duvaro-pro/
+URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2 小时后开赛：Real Racing Club de Santander v Deportivo
+  La Coruña
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
