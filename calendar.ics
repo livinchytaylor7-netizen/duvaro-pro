@@ -8,75 +8,13 @@ X-WR-TIMEZONE:Europe/Dublin
 REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
-UID:7b643abf36a551631acaae1f1a8e01f6@duvaro-lab
-DTSTAMP:20261206T153731Z
-DTSTART:20261206T140000Z
-DTEND:20261206T160000Z
-SUMMARY:Lazio v Atalanta BC · 变动线
-DESCRIPTION:变动线：1-2\nhttps://livinchytaylor7-netizen.github.io/du
- varo-pro/
-URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:2 小时后开赛：Lazio v Atalanta BC
-TRIGGER:-PT2H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:f518a80f5839eb0ed1dbb7a3a786b5ce@duvaro-lab
-DTSTAMP:20261206T153731Z
-DTSTART:20261206T140000Z
-DTEND:20261206T160000Z
-SUMMARY:Troyes v Lyon · 变动线
-DESCRIPTION:变动线：已选中\n先在 app 里锁定或跳过你的比
- 分，再看策略比分\nhttps://livinchytaylor7-netizen.github.io/duvar
- o-pro/
-URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:2 小时后开赛：Troyes v Lyon
-TRIGGER:-PT2H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:59e9722830fbf906910c1526eddf110c@duvaro-lab
-DTSTAMP:20261206T153731Z
-DTSTART:20261206T151500Z
-DTEND:20261206T171500Z
-SUMMARY:Athletic Bilbao v Real Madrid · 变动线
-DESCRIPTION:变动线：0-2\nhttps://livinchytaylor7-netizen.github.io/du
- varo-pro/
-URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:2 小时后开赛：Athletic Bilbao v Real Madrid
-TRIGGER:-PT2H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:3160c4ebce077755037d4ff63025fca5@duvaro-lab
-DTSTAMP:20261206T153731Z
-DTSTART:20261206T161500Z
-DTEND:20261206T181500Z
-SUMMARY:Rennes v Brest · 变动线
-DESCRIPTION:变动线：已选中\n先在 app 里锁定或跳过你的比
- 分，再看策略比分\nhttps://livinchytaylor7-netizen.github.io/duvar
- o-pro/
-URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:2 小时后开赛：Rennes v Brest
-TRIGGER:-PT2H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:7c5bfc26c8bcf7406d9ef8aa7dda19f1@duvaro-lab
-DTSTAMP:20261206T153731Z
+DTSTAMP:20261206T191609Z
 DTSTART:20261206T170000Z
 DTEND:20261206T190000Z
-SUMMARY:Juventus v Udinese · 变动线
-DESCRIPTION:变动线：1-0\nhttps://livinchytaylor7-netizen.github.io/du
- varo-pro/
+SUMMARY:Juventus v Udinese · 集中盘线
+DESCRIPTION:集中盘线：1-0\nhttps://livinchytaylor7-netizen.github.io
+ /duvaro-pro/
 URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -86,12 +24,12 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:93deed2cc6f80d75270abbb13437c51c@duvaro-lab
-DTSTAMP:20261206T153731Z
+DTSTAMP:20261206T191609Z
 DTSTART:20261206T173000Z
 DTEND:20261206T193000Z
-SUMMARY:Getafe v Valencia · 变动线
-DESCRIPTION:变动线：0-0\nhttps://livinchytaylor7-netizen.github.io/du
- varo-pro/
+SUMMARY:Getafe v Valencia · 集中盘线
+DESCRIPTION:集中盘线：1-1\nhttps://livinchytaylor7-netizen.github.io
+ /duvaro-pro/
 URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -100,29 +38,13 @@ TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2c07c0c3ca22cd045e140f4054b91323@duvaro-lab
-DTSTAMP:20261206T153731Z
-DTSTART:20261206T194500Z
-DTEND:20261206T214500Z
-SUMMARY:Marseille v Nice · 变动线
-DESCRIPTION:变动线：已选中\n先在 app 里锁定或跳过你的比
- 分，再看策略比分\nhttps://livinchytaylor7-netizen.github.io/duvar
- o-pro/
-URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:2 小时后开赛：Marseille v Nice
-TRIGGER:-PT2H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:c392b1fa1b32963c5daf3a415a0dfc2a@duvaro-lab
-DTSTAMP:20261206T153731Z
+DTSTAMP:20261206T191609Z
 DTSTART:20261206T194500Z
 DTEND:20261206T214500Z
-SUMMARY:AC Milan v Parma · 变动线
-DESCRIPTION:变动线：1-0\nhttps://livinchytaylor7-netizen.github.io/du
- varo-pro/
+SUMMARY:AC Milan v Parma · 集中盘线
+DESCRIPTION:集中盘线：2-0\nhttps://livinchytaylor7-netizen.github.io
+ /duvaro-pro/
 URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -131,47 +53,17 @@ TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:24d5861f7f820bd4e070deaaa063fac9@duvaro-lab
-DTSTAMP:20261206T153731Z
-DTSTART:20261206T200000Z
-DTEND:20261206T220000Z
-SUMMARY:Atlético Madrid v Real Betis · 变动线
-DESCRIPTION:变动线：2-0\nhttps://livinchytaylor7-netizen.github.io/du
- varo-pro/
+UID:dce7c3c907eb304c1884dc9f87ecda2f@duvaro-lab
+DTSTAMP:20261206T191609Z
+DTSTART:20261207T200000Z
+DTEND:20261207T220000Z
+SUMMARY:Sevilla v Málaga · 集中盘线
+DESCRIPTION:集中盘线：2-0\nhttps://livinchytaylor7-netizen.github.io
+ /duvaro-pro/
 URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:2 小时后开赛：Atlético Madrid v Real Betis
-TRIGGER:-PT2H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:b179b898dfd55412a2e75dfe42752adc@duvaro-lab
-DTSTAMP:20261206T153731Z
-DTSTART:20261207T173000Z
-DTEND:20261207T193000Z
-SUMMARY:Venezia v Sassuolo · 变动线
-DESCRIPTION:变动线：1-0\nhttps://livinchytaylor7-netizen.github.io/du
- varo-pro/
-URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:2 小时后开赛：Venezia v Sassuolo
-TRIGGER:-PT2H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:e14f8c52d44db0f33abb0c108145fb09@duvaro-lab
-DTSTAMP:20261206T153731Z
-DTSTART:20261207T194500Z
-DTEND:20261207T214500Z
-SUMMARY:Fiorentina v Cagliari · 变动线
-DESCRIPTION:变动线：1-1\nhttps://livinchytaylor7-netizen.github.io/du
- varo-pro/
-URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:2 小时后开赛：Fiorentina v Cagliari
+DESCRIPTION:2 小时后开赛：Sevilla v Málaga
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
