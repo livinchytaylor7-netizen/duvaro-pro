@@ -8,62 +8,112 @@ X-WR-TIMEZONE:Europe/Dublin
 REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
-UID:7c5bfc26c8bcf7406d9ef8aa7dda19f1@duvaro-lab
-DTSTAMP:20261206T191609Z
-DTSTART:20261206T170000Z
-DTEND:20261206T190000Z
-SUMMARY:Juventus v Udinese · 集中盘线
-DESCRIPTION:集中盘线：1-0\nhttps://livinchytaylor7-netizen.github.io
- /duvaro-pro/
+UID:b179b898dfd55412a2e75dfe42752adc@duvaro-lab
+DTSTAMP:20261206T224749Z
+DTSTART:20261207T173000Z
+DTEND:20261207T193000Z
+SUMMARY:Venezia v Sassuolo · 变动线
+DESCRIPTION:变动线：1-0\nhttps://livinchytaylor7-netizen.github.io/du
+ varo-pro/
 URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:2 小时后开赛：Juventus v Udinese
+DESCRIPTION:2 小时后开赛：Venezia v Sassuolo
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:93deed2cc6f80d75270abbb13437c51c@duvaro-lab
-DTSTAMP:20261206T191609Z
-DTSTART:20261206T173000Z
-DTEND:20261206T193000Z
-SUMMARY:Getafe v Valencia · 集中盘线
-DESCRIPTION:集中盘线：1-1\nhttps://livinchytaylor7-netizen.github.io
- /duvaro-pro/
+UID:e14f8c52d44db0f33abb0c108145fb09@duvaro-lab
+DTSTAMP:20261206T224749Z
+DTSTART:20261207T194500Z
+DTEND:20261207T214500Z
+SUMMARY:Fiorentina v Cagliari · 变动线
+DESCRIPTION:变动线：1-1\nhttps://livinchytaylor7-netizen.github.io/du
+ varo-pro/
 URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:2 小时后开赛：Getafe v Valencia
+DESCRIPTION:2 小时后开赛：Fiorentina v Cagliari
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:c392b1fa1b32963c5daf3a415a0dfc2a@duvaro-lab
-DTSTAMP:20261206T191609Z
-DTSTART:20261206T194500Z
-DTEND:20261206T214500Z
-SUMMARY:AC Milan v Parma · 集中盘线
-DESCRIPTION:集中盘线：2-0\nhttps://livinchytaylor7-netizen.github.io
- /duvaro-pro/
+UID:2015587e6e21c65fdda2bdf16ffe276b@duvaro-lab
+DTSTAMP:20261206T224749Z
+DTSTART:20261208T194500Z
+DTEND:20261208T214500Z
+SUMMARY:Wrexham AFC v Charlton Athletic · 变动线
+DESCRIPTION:变动线：已选中\n先在 app 里锁定或跳过你的比
+ 分，再看策略比分\nhttps://livinchytaylor7-netizen.github.io/duvar
+ o-pro/
 URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:2 小时后开赛：AC Milan v Parma
+DESCRIPTION:2 小时后开赛：Wrexham AFC v Charlton Athletic
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:dce7c3c907eb304c1884dc9f87ecda2f@duvaro-lab
-DTSTAMP:20261206T191609Z
-DTSTART:20261207T200000Z
-DTEND:20261207T220000Z
-SUMMARY:Sevilla v Málaga · 集中盘线
-DESCRIPTION:集中盘线：2-0\nhttps://livinchytaylor7-netizen.github.io
- /duvaro-pro/
+UID:3b759854643eef665dffbb113e1cd755@duvaro-lab
+DTSTAMP:20261206T224749Z
+DTSTART:20261208T194500Z
+DTEND:20261208T214500Z
+SUMMARY:Millwall v Sheffield United · 变动线
+DESCRIPTION:变动线：已选中\n先在 app 里锁定或跳过你的比
+ 分，再看策略比分\nhttps://livinchytaylor7-netizen.github.io/duvar
+ o-pro/
 URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:2 小时后开赛：Sevilla v Málaga
+DESCRIPTION:2 小时后开赛：Millwall v Sheffield United
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cfcc80c16b9b15c3e694cf8468b177b0@duvaro-lab
+DTSTAMP:20261206T224749Z
+DTSTART:20261208T194500Z
+DTEND:20261208T214500Z
+SUMMARY:West Bromwich Albion v Cardiff City · 变动线
+DESCRIPTION:变动线：已选中\n先在 app 里锁定或跳过你的比
+ 分，再看策略比分\nhttps://livinchytaylor7-netizen.github.io/duvar
+ o-pro/
+URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2 小时后开赛：West Bromwich Albion v Cardiff City
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:eb5f38fa6074b27a098b8c534dba4347@duvaro-lab
+DTSTAMP:20261206T224749Z
+DTSTART:20261208T194500Z
+DTEND:20261208T214500Z
+SUMMARY:Swansea City v Bolton Wanderers · 变动线
+DESCRIPTION:变动线：已选中\n先在 app 里锁定或跳过你的比
+ 分，再看策略比分\nhttps://livinchytaylor7-netizen.github.io/duvar
+ o-pro/
+URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2 小时后开赛：Swansea City v Bolton Wanderers
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2d1a4524f5a01ba0fc111de996203378@duvaro-lab
+DTSTAMP:20261206T224749Z
+DTSTART:20261208T200000Z
+DTEND:20261208T220000Z
+SUMMARY:West Ham United v Middlesbrough · 变动线
+DESCRIPTION:变动线：已选中\n先在 app 里锁定或跳过你的比
+ 分，再看策略比分\nhttps://livinchytaylor7-netizen.github.io/duvar
+ o-pro/
+URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2 小时后开赛：West Ham United v Middlesbrough
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
