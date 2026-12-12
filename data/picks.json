@@ -1372,5 +1372,13 @@
   "hedge_odds": null,
   "hedge_book": null,
   "locked_at": "2026-12-08T14:01:02.167Z"
+ },
+ "4a78f8f8558fc3875cacace824040b2d": {
+  "h": 0,
+  "a": 2,
+  "hedge": "none",
+  "hedge_odds": null,
+  "hedge_book": null,
+  "locked_at": "2026-12-12T12:15:56.753Z"
  }
 }
