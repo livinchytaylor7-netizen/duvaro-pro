@@ -7,20 +7,4 @@ X-WR-CALNAME:DUVARO 今日单
 X-WR-TIMEZONE:Europe/Dublin
 REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
-BEGIN:VEVENT
-UID:757d17128db67ba3b3eb351149229ff8@duvaro-lab
-DTSTAMP:20261221T201356Z
-DTSTART:20261221T200000Z
-DTEND:20261221T220000Z
-SUMMARY:Athletic Bilbao v Real Betis · 盘口线
-DESCRIPTION:盘口线：已选中\n先在 app 里锁定或跳过你的比
- 分，再看策略比分\nhttps://livinchytaylor7-netizen.github.io/duvar
- o-pro/
-URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:2 小时后开赛：Athletic Bilbao v Real Betis
-TRIGGER:-PT2H
-END:VALARM
-END:VEVENT
 END:VCALENDAR
