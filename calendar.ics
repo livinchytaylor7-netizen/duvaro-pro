@@ -7,4 +7,36 @@ X-WR-CALNAME:DUVARO 今日单
 X-WR-TIMEZONE:Europe/Dublin
 REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
+BEGIN:VEVENT
+UID:4ef09d78018f0bcc1c0d7365760e00a8@duvaro-lab
+DTSTAMP:20261224T134838Z
+DTSTART:20261226T123000Z
+DTEND:20261226T143000Z
+SUMMARY:Sheffield United v Middlesbrough · 英冠线
+DESCRIPTION:英冠线：已选中\n先在 app 里锁定或跳过你的比
+ 分，再看策略比分\nhttps://livinchytaylor7-netizen.github.io/duvar
+ o-pro/
+URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2 小时后开赛：Sheffield United v Middlesbrough
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a85c893b7b5227423127b9fdfaa08c8c@duvaro-lab
+DTSTAMP:20261224T134838Z
+DTSTART:20261226T123000Z
+DTEND:20261226T143000Z
+SUMMARY:Bolton Wanderers v Burnley · 英冠线
+DESCRIPTION:英冠线：已选中\n先在 app 里锁定或跳过你的比
+ 分，再看策略比分\nhttps://livinchytaylor7-netizen.github.io/duvar
+ o-pro/
+URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2 小时后开赛：Bolton Wanderers v Burnley
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
 END:VCALENDAR
