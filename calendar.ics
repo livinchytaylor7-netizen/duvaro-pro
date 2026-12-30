@@ -7,4 +7,20 @@ X-WR-CALNAME:DUVARO 今日单
 X-WR-TIMEZONE:Europe/Dublin
 REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
+BEGIN:VEVENT
+UID:3db4d9ab526996b32653b5a59ab623f0@duvaro-lab
+DTSTAMP:20261230T141553Z
+DTSTART:20270101T123000Z
+DTEND:20270101T143000Z
+SUMMARY:Millwall v Wolverhampton Wanderers · 盘口线、英冠线
+DESCRIPTION:盘口线：已选中\n英冠线：已选中\n先在 app 里
+ 锁定或跳过你的比分，再看策略比分\nhttps://livinchytaylor7
+ -netizen.github.io/duvaro-pro/
+URL:https://livinchytaylor7-netizen.github.io/duvaro-pro/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2 小时后开赛：Millwall v Wolverhampton Wanderers
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
 END:VCALENDAR
